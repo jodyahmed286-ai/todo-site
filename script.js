@@ -7,9 +7,10 @@ function addTask() {
   let li = document.createElement("li");
   li.textContent = task;
 
+  // زر إنجاز
   li.onclick = function () {
-    li.remove();
-    saveTasks();
+    li.style.textDecoration = "line-through";
+    li.style.color = "gray";
   };
 
   document.getElementById("taskList").appendChild(li);
@@ -18,30 +19,3 @@ function addTask() {
 
   saveTasks();
 }
-
-function saveTasks() {
-  let tasks = [];
-  document.querySelectorAll("li").forEach(li => {
-    tasks.push(li.textContent);
-  });
-
-  localStorage.setItem("tasks", JSON.stringify(tasks));
-}
-
-function loadTasks() {
-  let tasks = JSON.parse(localStorage.getItem("tasks")) || [];
-
-  tasks.forEach(task => {
-    let li = document.createElement("li");
-    li.textContent = task;
-
-    li.onclick = function () {
-      li.remove();
-      saveTasks();
-    };
-
-    document.getElementById("taskList").appendChild(li);
-  });
-}
-
-loadTasks();
